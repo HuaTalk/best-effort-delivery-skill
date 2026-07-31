@@ -1,0 +1,52 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check repository contracts
+        run: npm test
+
+      - name: Validate plugin JSON
+        run: |
+          for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json; do
+            node -e "JSON.parse(require('fs').readFileSync('$f', 'utf8')); console.log('$f: valid')"
+          done
+
+      - name: Check English docs have no Chinese characters
+        run: |
+          if grep -Pn '[\x{4e00}-\x{9fff}\x{3400}-\x{4dbf}]' README.md docs/en/*.md; then
+            echo 'ERROR: English user documentation must not contain Chinese characters.'
+            exit 1
+          fi
+          echo 'OK: English user documentation contains no Chinese characters'
+
+      - name: Check SKILL.md frontmatter
+        run: |
+          npm install --no-save js-yaml
+          node - <<'NODE'
+          const fs = require('fs');
+          const yaml = require('js-yaml');
+          const content = fs.readFileSync('skills/best-effort-delivery/SKILL.md', 'utf8');
+          const end = content.indexOf('\n---', 3);
+          if (!content.startsWith('---') || end < 0) throw new Error('Invalid frontmatter delimiters');
+          const frontmatter = yaml.load(content.slice(3, end));
+          if (frontmatter.name !== 'best-effort-delivery') throw new Error('Unexpected skill name');
+          if (!frontmatter.description || !frontmatter.metadata?.version) throw new Error('Missing description or metadata.version');
+          console.log('SKILL.md frontmatter: valid');
+          NODE
+
+      - name: Inspect publish contents
+        run: npm pack --dry-run

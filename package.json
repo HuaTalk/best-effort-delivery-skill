@@ -1,0 +1,49 @@
+{
+  "name": "@huatalk/best-effort-delivery-skill",
+  "version": "1.0.0",
+  "description": "An autonomous delivery skill that lands high-confidence work and batches low-confidence decisions into an interactive review artifact.",
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "plugin",
+    "best-effort",
+    "autonomous-delivery",
+    "human-in-the-loop",
+    "workflow"
+  ],
+  "license": "MIT",
+  "author": "HuaTalk (https://github.com/HuaTalk)",
+  "homepage": "https://github.com/HuaTalk/best-effort-delivery-skill",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HuaTalk/best-effort-delivery-skill.git"
+  },
+  "bugs": {
+    "url": "https://github.com/HuaTalk/best-effort-delivery-skill/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "files": [
+    "AGENTS.md",
+    "skills/",
+    "scripts/",
+    ".claude-plugin/",
+    "docs/",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "README.md",
+    "README-zh.md"
+  ],
+  "scripts": {
+    "test": "node scripts/check-versions.js && node scripts/check-skill-contract.js",
+    "check": "node scripts/check-versions.js && node scripts/check-skill-contract.js"
+  },
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "type": "commonjs"
+}

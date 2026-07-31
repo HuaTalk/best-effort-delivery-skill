@@ -1,0 +1,17 @@
+{
+  "name": "best-effort-delivery-skill",
+  "description": "Deliver high-confidence work immediately and batch uncertain decisions into an interactive HTML review artifact without interrupting the user.",
+  "version": "1.0.0",
+  "author": {
+    "name": "HuaTalk",
+    "url": "https://github.com/HuaTalk"
+  },
+  "repository": "https://github.com/HuaTalk/best-effort-delivery-skill.git",
+  "keywords": [
+    "claude-code",
+    "plugin",
+    "best-effort",
+    "autonomous-delivery",
+    "human-in-the-loop"
+  ]
+}

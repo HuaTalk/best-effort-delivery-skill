@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "best-effort-delivery",
+  "description": "Autonomous delivery for broad or ambiguous work: land high-confidence changes and batch uncertain decisions for later review.",
+  "owner": {
+    "name": "HuaTalk",
+    "url": "https://github.com/HuaTalk"
+  },
+  "plugins": [
+    {
+      "name": "best-effort-delivery",
+      "source": "./",
+      "description": "Proceed without interruption, landing evidence-backed work while routing uncertainty to an interactive pending-confirmation document.",
+      "category": "workflow"
+    }
+  ]
+}
