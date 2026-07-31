@@ -30,6 +30,7 @@ When uncertain, use the low-confidence path. Best effort means progress without 
 - First option is safe, recommended, and selected by default.
 - Every question includes a target and concise evidence excerpt.
 - The page shows completion progress and exports `id`, `target`, `choice`, `choiceLabel`, and `other`.
+- Keep task-derived text in one serialized data block, apply the required Unicode escaping, and render it with `textContent`.
 - The page remains usable on 16:9 desktop and mobile viewports.
 - The artifact is temporary and never committed to the target repository.
 
@@ -39,5 +40,5 @@ When uncertain, use the low-confidence path. Best effort means progress without 
 - Keep runtime references one level below the Skill in `references/`.
 - Keep `README.md` and `README-zh.md` structurally aligned and equivalent in meaning.
 - Bump versions together in `package.json`, `.claude-plugin/plugin.json`, and Skill frontmatter.
-- Run `npm test` before release.
+- Run `npm ci && npm test` before release.
 - Use public Conventional Commit messages. Do not use internal work-item prefixes.

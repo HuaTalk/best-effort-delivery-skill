@@ -2,6 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const yaml = require('js-yaml');
 
 const root = path.join(__dirname, '..');
 const semver = /^\d+\.\d+\.\d+$/;
@@ -29,13 +30,16 @@ try {
   const relativePath = 'skills/best-effort-delivery/SKILL.md';
   const content = fs.readFileSync(path.join(root, relativePath), 'utf8');
   const frontmatterEnd = content.indexOf('\n---', 3);
-  const frontmatter = frontmatterEnd >= 0 ? content.slice(3, frontmatterEnd) : '';
-  const match = frontmatter.match(/^\s*version:\s*["']?([^"'\s]+)["']?\s*$/m);
-  if (!match) {
+  if (!content.startsWith('---\n') || frontmatterEnd < 0) {
+    throw new Error('invalid frontmatter delimiters');
+  }
+  const frontmatter = yaml.load(content.slice(3, frontmatterEnd));
+  const value = frontmatter?.metadata?.version;
+  if (typeof value !== 'string') {
     fail(`${relativePath}: metadata.version is missing`);
   } else {
-    if (!semver.test(match[1])) fail(`${relativePath}: version must be pinned X.Y.Z semver`);
-    versions.push([relativePath, match[1]]);
+    if (!semver.test(value)) fail(`${relativePath}: version must be pinned X.Y.Z semver`);
+    versions.push([relativePath, value]);
   }
 } catch (error) {
   fail(`skills/best-effort-delivery/SKILL.md: ${error.message}`);
@@ -48,8 +52,9 @@ if (distinct.length !== 1) {
 
 const shared = distinct.length === 1 ? distinct[0] : null;
 if (shared && process.env.GITHUB_REF_TYPE === 'tag') {
-  const tag = (process.env.GITHUB_REF_NAME || '').replace(/^v/, '');
-  if (semver.test(tag) && tag !== shared) fail(`Release tag v${tag} does not match version ${shared}`);
+  const tag = process.env.GITHUB_REF_NAME || '';
+  const expected = `v${shared}`;
+  if (tag !== expected) fail(`Release tag ${JSON.stringify(tag)} must exactly match ${expected}`);
 }
 
 if (failed) process.exit(1);

@@ -9,6 +9,7 @@ The repository requires Node.js 20 or newer. It has no runtime dependencies.
 ```bash
 git clone https://github.com/HuaTalk/best-effort-delivery-skill.git
 cd best-effort-delivery-skill
+npm ci
 npm test
 ```
 
@@ -40,6 +41,7 @@ This project follows Semantic Versioning. Update these files together:
 Add the release notes to `CHANGELOG.md` and run:
 
 ```bash
+npm ci
 npm test
 npm pack --dry-run
 ```

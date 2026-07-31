@@ -56,6 +56,8 @@ npm install -D @huatalk/best-effort-delivery-skill
 npx skills-npm setup
 ```
 
+This channel becomes available after the first tagged npm release. Until then, install directly from GitHub with Agent Skills.
+
 ### Claude Code
 
 Register the repository as a plugin marketplace:
@@ -92,6 +94,7 @@ Every pending decision includes:
 - A file/section target and a short evidence excerpt.
 - A visible decided/total count.
 - JSON export with `id`, `target`, `choice`, `choiceLabel`, and `other`.
+- One serialized data source rendered with safe text APIs, so repository excerpts cannot become executable HTML and exported values cannot drift from the visible choices.
 
 The document is written to the operating system's temporary directory, not the repository. It is a transient handoff artifact, not project documentation.
 
@@ -103,7 +106,6 @@ The Skill is designed for explicit unattended-delivery intent:
 Best effort; do not ask me.
 Proceed autonomously and collect uncertain decisions for later.
 Do everything you can while I am away.
-尽最大努力交付，不要问我。
 ```
 
 It is not the default for small tasks where one clarification would immediately settle the result, nor does it override safety and authorization boundaries.
@@ -125,7 +127,7 @@ Repository CI checks version consistency, Skill frontmatter, local references, t
 
 Confidence remains a judgment informed by available evidence. The Skill reduces interruptions and makes uncertainty reviewable; it cannot supply missing business authority or guarantee that every repository invariant is documented. Important changes still require the target project's normal tests and review.
 
-The bundled HTML template is self-contained and responsive. Agents must replace all placeholders and task-specific evidence before presenting it.
+The bundled HTML template is self-contained and responsive. Agents must replace all placeholders through its structured JSON data block, apply the documented Unicode escaping, and validate task-specific evidence before presenting it.
 
 ## Updating
 

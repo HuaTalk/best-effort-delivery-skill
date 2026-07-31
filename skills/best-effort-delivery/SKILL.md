@@ -3,7 +3,7 @@ name: best-effort-delivery
 description: For ambiguous or broad-scope tasks, proceed without interrupting the user - bifurcate all output into high-confidence work landed directly and low-confidence decisions appended to an interactive HTML pending-confirmation document. Use when the user says best effort, don't ask me, autonomous, unattended, or just do what you can. 中文触发：尽最大努力交付、不要问我、自主推进、无人值守、直接做你能做的。
 metadata:
   author: HuaTalk
-  version: "1.0.0"
+  version: "1.0.1"
   category: methodology
 ---
 
@@ -46,10 +46,10 @@ When sub-agents are available and broad searches are independent, dispatch them 
 
 ### 4. Batch Low-Confidence Decisions
 
-Write one interactive HTML document in the operating system's temporary directory, never in the repository:
+Write one interactive HTML document in the operating system's temporary directory, never in the repository. Never overwrite an existing review artifact:
 
-- macOS/Linux: use `${TMPDIR:-/tmp}/pending-confirm-<topic>-<YYYYMMDD>.html` when that path is safe and available.
-- Otherwise, use `mktemp` and retain the returned absolute path.
+- Prefer `mktemp` with a topic-specific pattern and retain the returned absolute path.
+- If `mktemp` is unavailable, choose a non-existing path below the resolved temporary directory and create it exclusively before writing.
 
 Use [the pending-confirmation template](references/sample.html) as a structural base. Replace every placeholder, candidate, and evidence excerpt for the current task. Do not put TODOs or speculative partial edits in source-of-truth files.
 
@@ -59,11 +59,15 @@ The HTML document must:
 - Mark the first option as recommended and preselect it on page load.
 - Make each option understandable without reading the evidence block.
 - Include a repository anchor and short evidence excerpt for every question.
-- Show decided and total counts.
+- Show decided and total counts plus a JSON export control at the top of the page; a repeated sticky control is optional.
 - Export JSON containing at least `id`, `target`, `choice`, `choiceLabel`, and `other` for every question.
 - Fit a 16:9 desktop viewport without overlapping controls and remain usable on mobile.
+- Keep all task-derived content in one structured data block so visible labels and exported values cannot diverge.
+- Produce that block with a JSON serializer, then escape `<`, `>`, and `&` as Unicode escapes before embedding it in HTML.
+- Render all task-derived strings through `textContent`; never interpolate repository excerpts, option text, paths, or user input into HTML markup or executable script.
+- Load no remote scripts, styles, fonts, or other dependencies.
 
-Do not use generic "accept / reject / rewrite" buttons, omit defaults, recommend destructive actions, or provide more than four fixed candidates. Split overloaded questions instead.
+Do not use generic "accept / reject / rewrite" buttons, count an empty "Other" write-in as decided, omit defaults, recommend destructive actions, or provide more than four fixed candidates. Split overloaded questions instead.
 
 ### 5. Resume Idempotently
 
