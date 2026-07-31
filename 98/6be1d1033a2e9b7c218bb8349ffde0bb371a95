@@ -1,0 +1,60 @@
+docs/zh/design-philosophy.md
+  s_aa1f5bdeba7542::t_3c6f0954d5b8b8 11-12
+CHANGELOG.md
+  s_aa1f5bdeba7542::t_3c6f0954d5b8b8 10-17,22
+.github/workflows/test.yml
+  s_aa1f5bdeba7542::t_8622f045f9bf36 9-15,25-28
+  s_aa1f5bdeba7542::t_11034bf5856a75 20,22
+README-zh.md
+  s_aa1f5bdeba7542::t_3c6f0954d5b8b8 59-60,97,131
+CONTRIBUTING.md
+  s_aa1f5bdeba7542::t_3c6f0954d5b8b8 12,44
+AGENTS.md
+  s_aa1f5bdeba7542::t_3c6f0954d5b8b8 33,43
+scripts/check-skill-contract.js
+  s_aa1f5bdeba7542::t_4372813be273ed 126
+  s_aa1f5bdeba7542::t_69cdada17eea94 5,26-36,61,68-71,76-80,94,97,99-100,114-119,128-131,142-160,169-182
+  s_aa1f5bdeba7542::t_5a89cca3d37928 196-197
+  s_aa1f5bdeba7542::t_c8e0d93af5a488 185-195
+README.md
+  s_aa1f5bdeba7542::t_3c6f0954d5b8b8 59-60,97,130
+scripts/check-versions.js
+  s_aa1f5bdeba7542::t_69cdada17eea94 5,33-38,41-42,55-57
+.github/workflows/publish.yml
+  s_aa1f5bdeba7542::t_8622f045f9bf36 11-14,22-23,27-29,32-38,40
+  s_aa1f5bdeba7542::t_11034bf5856a75 21,24
+docs/en/design-philosophy.md
+  s_aa1f5bdeba7542::t_3c6f0954d5b8b8 11-12
+package.json
+  s_aa1f5bdeba7542::t_8622f045f9bf36 3,15-18,45-46,48-49,51,53
+  s_aa1f5bdeba7542::t_38cbbad2297491 52
+skills/best-effort-delivery/references/sample.html
+  s_aa1f5bdeba7542::t_a71094d5e871f0 28,76-79,84,129-134
+  s_aa1f5bdeba7542::t_b426b08b7aa4c6 178,357
+  s_aa1f5bdeba7542::t_36759553ab06ac 317
+  s_aa1f5bdeba7542::t_4372813be273ed 329
+  s_aa1f5bdeba7542::t_f0b53e5823bc41 18,29-31,35-37,40,42-43,58,74,86,92,96-97,102,111,114-118,121-123,138-175,179-211,213-214,216-313,316,318-323,328,338-340,343,347-350,354-356,358-382
+CLAUDE.md
+  s_aa1f5bdeba7542::t_3c6f0954d5b8b8 12,30,42,53
+skills/best-effort-delivery/SKILL.md
+  s_aa1f5bdeba7542::t_8622f045f9bf36 6
+  s_aa1f5bdeba7542::t_205cd22ab0ac00 49,51-52,62,65-68,70
+.claude-plugin/plugin.json
+  s_aa1f5bdeba7542::t_8622f045f9bf36 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.35-trip",
+  "base_commit_sha": "986be1d1033a2e9b7c218bb8349ffde0bb371a95",
+  "prompts": {},
+  "sessions": {
+    "s_aa1f5bdeba7542": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fb72d-297e-70c2-9fba-a93c1d87affd",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "linqh <linqh@trip.com>"
+    }
+  }
+}
