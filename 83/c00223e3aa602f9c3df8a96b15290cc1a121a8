@@ -1,0 +1,76 @@
+CHANGELOG.md
+  s_aa1f5bdeba7542::t_9e97ea70ee3df1 1-18
+scripts/check-skill-contract.js
+  s_aa1f5bdeba7542::t_2bdc3e76b7e8ff 1-48,77-132
+  s_aa1f5bdeba7542::t_dec9f7cb7510f8 49-76
+skills/best-effort-delivery/SKILL.md
+  s_aa1f5bdeba7542::t_630625d3310912 1-103
+CONTRIBUTING.md
+  s_aa1f5bdeba7542::t_e9c9c28abe652b 1-51
+.github/workflows/test.yml
+  s_aa1f5bdeba7542::t_15e99853372ef1 1-52
+.github/workflows/publish.yml
+  s_aa1f5bdeba7542::t_15e99853372ef1 1-32
+AGENTS.md
+  s_aa1f5bdeba7542::t_e9c9c28abe652b 1-43
+docs/en/skill-progressive-loading.md
+  s_aa1f5bdeba7542::t_e51f084d8164e8 1-12
+skills/best-effort-delivery/references/langgraph-hitl-pattern-notes.md
+  s_aa1f5bdeba7542::t_630625d3310912 1-7
+package.json
+  s_aa1f5bdeba7542::t_9e97ea70ee3df1 1-14,16-42,49
+docs/zh/examples.md
+  s_aa1f5bdeba7542::t_477922af3a26ef 1-27
+.claude-plugin/plugin.json
+  s_aa1f5bdeba7542::t_9e97ea70ee3df1 1-17
+CLAUDE.md
+  s_aa1f5bdeba7542::t_e9c9c28abe652b 1-52
+skills/best-effort-delivery/references/sample.html
+  s_aa1f5bdeba7542::t_b3143844503969 1-211
+.gitignore
+  s_aa1f5bdeba7542::t_9e97ea70ee3df1 1-21
+docs/en/agent-portability.md
+  s_aa1f5bdeba7542::t_e51f084d8164e8 1-9
+README-zh.md
+  s_aa1f5bdeba7542::t_e51f084d8164e8 120
+  s_aa1f5bdeba7542::t_f5de6761effe15 1-119,121-162
+.github/ISSUE_TEMPLATE/feature_request.md
+  s_aa1f5bdeba7542::t_15e99853372ef1 1-13
+.github/ISSUE_TEMPLATE/bug_report.md
+  s_aa1f5bdeba7542::t_15e99853372ef1 1-18
+scripts/check-versions.js
+  s_aa1f5bdeba7542::t_2bdc3e76b7e8ff 1-56
+docs/en/examples.md
+  s_aa1f5bdeba7542::t_477922af3a26ef 1-27
+docs/zh/design-philosophy.md
+  s_aa1f5bdeba7542::t_477922af3a26ef 1-21
+docs/en/platform-native.md
+  s_aa1f5bdeba7542::t_e51f084d8164e8 1-15
+README.md
+  s_aa1f5bdeba7542::t_f5de6761effe15 1-119,121-162
+  s_aa1f5bdeba7542::t_e51f084d8164e8 120
+.github/FUNDING.yml
+  s_aa1f5bdeba7542::t_15e99853372ef1 1
+.claude-plugin/marketplace.json
+  s_aa1f5bdeba7542::t_9e97ea70ee3df1 1-17
+LICENSE
+  s_aa1f5bdeba7542::t_9e97ea70ee3df1 1-21
+docs/en/design-philosophy.md
+  s_aa1f5bdeba7542::t_477922af3a26ef 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.35-trip",
+  "base_commit_sha": "83c00223e3aa602f9c3df8a96b15290cc1a121a8",
+  "prompts": {},
+  "sessions": {
+    "s_aa1f5bdeba7542": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fb72d-297e-70c2-9fba-a93c1d87affd",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "linqh <linqh@trip.com>"
+    }
+  }
+}
