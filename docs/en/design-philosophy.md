@@ -8,6 +8,8 @@ An unattended agent faces two common failure modes. It can stop at every ambigui
 
 A chat question interrupts execution and scatters decisions across conversation history. A temporary HTML document batches decisions, colocates evidence, supports safe defaults, and exports a machine-readable resume payload. Keeping it outside the repository prevents transient uncertainty from becoming project state.
 
+Repository excerpts and user-facing choices are untrusted text. The artifact keeps them in one serialized data block and renders them through text-only DOM APIs, preserving the connection between visible choices and exported values without interpreting the text as markup.
+
 ## Why Exactly Two Tiers
 
 A middle tier such as "probably safe" invites unfinished edits and ambiguous ownership. Two destinations force a useful outcome: either complete the work with evidence, or formulate the missing judgment precisely enough for one-pass review.

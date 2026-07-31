@@ -7,11 +7,19 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Made CI installation reproducible and aligned the English-document language check with the README contract.
+- Removed the nonexistent JavaScript package entry point from the data-only npm package.
+- Unified visible review choices and exported values behind one safely rendered JSON data source.
+- Prevented empty `Other` write-ins from counting as completed decisions.
+- Required release tags to match the package version and point to commits already merged into `main`.
+
 ## [1.0.0] - 2026-07-31
 
 ### Added
 
-- Published Best-Effort Delivery as a standalone Agent Skill.
+- Prepared Best-Effort Delivery as a standalone Agent Skill.
 - Added high-confidence direct delivery and low-confidence interactive HTML review routing.
 - Added an interactive, JSON-exporting pending-confirmation template.
 - Added Agent Skills, npm, and Claude Code plugin distribution metadata.

@@ -56,6 +56,8 @@ npm install -D @huatalk/best-effort-delivery-skill
 npx skills-npm setup
 ```
 
+该渠道会在首个 npm tag 发布后可用。在此之前，请通过 Agent Skills 直接从 GitHub 安装。
+
 ### Claude Code
 
 将仓库注册为插件市场：
@@ -92,6 +94,7 @@ npx skills-npm setup
 - 文件/章节目标和简短证据摘录。
 - 已决策数与总数。
 - 包含 `id`、`target`、`choice`、`choiceLabel` 和 `other` 的 JSON 导出。
+- 使用单一序列化数据源和安全文本 API 渲染，避免仓库摘录变成可执行 HTML，也避免页面选项与导出值发生偏差。
 
 文档写入操作系统临时目录，而不是仓库。它是临时交接介质，不是项目文档。
 
@@ -125,7 +128,7 @@ Best effort; do not ask me.
 
 置信度仍是基于现有证据的判断。Skill 能减少中断并让不确定性可审阅，但无法补充缺失的业务授权，也不能保证仓库的所有约束都有文档记录。重要变更仍需运行目标项目原有的测试并接受审查。
 
-内置 HTML 模板完全自包含并支持响应式布局。Agent 展示前必须替换所有占位符和任务相关证据。
+内置 HTML 模板完全自包含并支持响应式布局。Agent 展示前必须通过结构化 JSON 数据块替换占位符，应用文档规定的 Unicode 转义，并验证任务相关证据。
 
 ## 更新
 

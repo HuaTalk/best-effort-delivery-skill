@@ -9,6 +9,7 @@ This is the standalone Best-Effort Delivery Agent Skill. It contains no runtime 
 ## Commands
 
 ```bash
+npm ci                                # Install pinned development dependencies
 npm test                              # Run version and Skill contract checks
 node scripts/check-versions.js        # Check version consistency
 node scripts/check-skill-contract.js  # Check references, HTML schema, and behavioral anchors
@@ -26,7 +27,7 @@ CI also parses plugin JSON and Skill YAML and checks that English documents do n
 
 ## Version Tracking
 
-Version `1.0.0` is declared in:
+The current version is declared in:
 
 - `package.json`
 - `.claude-plugin/plugin.json`
@@ -38,7 +39,7 @@ Version `1.0.0` is declared in:
 
 The Skill's always-loaded instructions define the two-tier contract, execution protocol, safety boundary, resume behavior, and reporting format.
 
-`references/sample.html` is the self-contained pending-confirmation template. It is a structural reference, not an artifact to publish unchanged. Agents copy its contract into an OS temporary file and replace all placeholders.
+`references/sample.html` is the self-contained pending-confirmation template. It is a structural reference, not an artifact to publish unchanged. Agents copy its contract into an OS temporary file and populate its single JSON data block using the documented escaping rules.
 
 `references/langgraph-hitl-pattern-notes.md` is conditionally loaded only when implementing the workflow with interrupt/resume frameworks.
 
@@ -49,4 +50,4 @@ The Skill's always-loaded instructions define the two-tier contract, execution p
 3. Keep the review payload fields and idempotent resume rule stable, or document a schema migration.
 4. Update English and Chinese README files together.
 5. Bump all three version fields for releases.
-6. Run `npm test` and inspect `npm pack --dry-run` before publishing.
+6. Run `npm ci`, `npm test`, and `npm pack --dry-run` before publishing.
