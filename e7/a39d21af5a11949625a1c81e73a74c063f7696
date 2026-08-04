@@ -1,0 +1,42 @@
+scripts/check-skill-contract.js
+  s_a039feb03176f6::t_60b0c9396c28fd 10,57,59-78
+CHANGELOG.md
+  s_09519580498851::t_1637e00b36dcc9 14
+  s_a039feb03176f6::t_60b0c9396c28fd 10-13,15
+CONTRIBUTING.md
+  s_a039feb03176f6::t_60b0c9396c28fd 16-31
+.claude-plugin/plugin.json
+  s_a039feb03176f6::t_60b0c9396c28fd 4
+README-zh.md
+  s_09519580498851::t_1637e00b36dcc9 7,9,13,16-17,20,23-24,27,29,31,33-44,46,48-50,52-54,56-58,60,62-75,78-100,102-106,109,128,130,132-137,139,141,143,145,147,149,151-155,157,159,161-164
+package.json
+  s_a039feb03176f6::t_60b0c9396c28fd 3
+skills/best-effort-delivery/SKILL.md
+  s_a039feb03176f6::t_60b0c9396c28fd 6
+README.md
+  s_09519580498851::t_1637e00b36dcc9 7,9,13,16-17,20,23-24,27,29,31,33-44,46,48-50,52-54,56-58,60,62-75,78-104,106,109,128,130,132-137,139,141,143,145,147,149,151-155,157,159,161-164
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.35-trip",
+  "base_commit_sha": "e7a39d21af5a11949625a1c81e73a74c063f7696",
+  "prompts": {},
+  "sessions": {
+    "s_09519580498851": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fcaad-5f9a-7560-bb6c-06a49a1f0af4",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "linqh <linqh@trip.com>"
+    },
+    "s_a039feb03176f6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fcaab-f074-7963-890c-7b2274e9ce48",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "linqh <linqh@trip.com>"
+    }
+  }
+}
