@@ -1,7 +1,7 @@
 {
   "name": "best-effort-delivery-skill",
   "description": "Deliver high-confidence work immediately and batch uncertain decisions into an interactive HTML review artifact without interrupting the user.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": {
     "name": "HuaTalk",
     "url": "https://github.com/HuaTalk"

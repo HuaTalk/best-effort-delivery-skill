@@ -4,40 +4,102 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![English](https://img.shields.io/badge/lang-English-blue.svg)](README.md)
 
-**持续推进，但不把不确定性变成隐蔽风险。**
+**让 Agent 持续工作；回来时，确定的事情已经完成，只需集中审阅少量决策。**
 
-Best-Effort Delivery 是一个面向宽泛或模糊任务的 Agent Skill。适用于用户希望 Agent 自主推进、不想被反复追问的场景：有证据支撑的工作会立即完成，真正需要裁决的问题会集中到一份交互式 HTML 待确认文档。
+Best-Effort Delivery 是一个面向宽泛或模糊任务的 Agent Skill。它让 Agent 在不反复追问的情况下持续推进：有充分证据的工作直接完成，真正需要你判断的事项则集中到一份本地审阅页面。
 
 ## 快速开始
 
-安装 Skill：
+推荐通过 npm 安装：
 
 ```bash
-npx skills add HuaTalk/best-effort-delivery-skill
+npm install -D @huatalk/best-effort-delivery-skill
+npx skills-npm setup
 ```
 
-然后要求 Agent 自主推进：
+然后交给 Agent 一个任务，并明确要求无人值守交付：
 
 ```text
-使用 best-effort delivery。不要问我；完成所有能确定的工作，把不确定的决策集中起来供我审阅。
+使用 best-effort delivery，更新整个仓库的集成指南。
+不要问我；完成所有能确定的工作，把需要我决定的事项集中起来，一次性供我审阅。
 ```
 
-Agent 会直接修改高置信的真值文件并验证结果。只有存在低置信决策时，才会返回一个临时 HTML 文件路径。
+Agent 会开始处理任务，不会在每个歧义处停下来等待回复。
+
+### 接下来会发生什么
+
+如果仓库证据足以确定所有事项，Agent 会完成任务并报告改动，不会创建审阅页面。
+
+如果部分选择需要你的判断，Agent 仍会先完成其余工作，然后返回类似结果：
+
+```text
+已完成高置信工作（4 项）：
+- 根据 package scripts 修正了安装命令。
+- 修复了 3 个失效的文档链接。
+- 让产品名称与 manifest 保持一致。
+- 同步更新了中英文的可验证示例。
+
+待确认低置信决策（2 项）：
+-> /tmp/best-effort-integration-guide-a1b2c3.html
+```
+
+在浏览器中打开这个 HTML 文件。每个待确认事项都包含具体选项、默认推荐方案，以及做决定所需的证据：
+
+```text
+默认安装渠道
+目标：docs/getting-started.md
+
+(*) 推荐使用 npm 安装
+( ) 推荐直接从 GitHub 安装
+( ) 同时展示两种方式，不设置默认项
+
+证据：package.json 已发布 @huatalk/best-effort-delivery-skill，
+但现有指南仍把 GitHub 命令放在首位。
+```
+
+完成选择后，点击 **Copy JSON**，把结果粘贴回 Agent 对话：
+
+```text
+根据以下审阅结果继续执行：
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "default-installation-channel",
+      "target": "docs/getting-started.md",
+      "choice": "npm",
+      "choiceLabel": "推荐使用 npm 安装",
+      "other": null
+    }
+  ]
+}
+```
+
+Agent 会确认相关文件和证据仍然有效，只应用这次审阅确定的事项，验证结果并完成任务，不会重复已经完成的工作。
+
+## 适用场景
+
+Best-Effort Delivery 适合以下情况：
+
+- 任务涉及多个文件、模块或文档章节。
+- 你希望离开期间 Agent 仍能持续推进。
+- 大部分事项可以通过仓库证据确定，但仍可能有少量产品或业务判断。
+- 你希望一次集中审阅，而不是连续回答澄清问题。
+
+如果一个简单问题就能立即确定结果，通常不需要使用这个 Skill。它也不会替代破坏性操作或外部高影响动作所需的审批。
 
 ## 工作方式
 
-Skill 将任务拆成可独立判断的最小单元，并把每个单元放入且仅放入一个档位：
+首先关注用户得到的结果：能确定的事情完整交付，不能代替用户判断的事情则变得容易审阅。在内部，Skill 会把每个可独立判断的工作单元放入且仅放入一个去向：
 
-| 档位 | 结果 | 标准 |
+| 术语 | 含义 | 结果 |
 |---|---|---|
-| 高置信 | 直接写入真值文件 | 有仓库证据支撑，且容易验证和回滚 |
-| 低置信 | 加入交互式待确认文档 | 需要业务裁决、存在多个合理解释，或错误代价高且难以撤销 |
+| 高置信 | 仓库或用户提供的证据能够确定结果，而且验证可以快速暴露错误 | 在项目的权威文件中完成并验证工作 |
+| 低置信 | 缺少业务判断、存在多个合理解释，或错误选择的撤销代价较高 | 把决策放入本地审阅页面，不擅自猜测，也不在仓库留下 TODO |
 
-待确认文档会把每个未决项变成具体单选题。推荐选项默认选中，每题都附带证据，并可一次导出全部选择为 JSON，供下一轮幂等执行。
+当你返回导出的审阅结果后，Agent 会进行幂等续跑：先确认原有证据仍然有效，只应用新确定的事项，并保持已经完成的工作不变。
 
-尽最大努力改变的是交互方式，不是 Agent 的权限。破坏性操作、外部消息、发布等高影响动作，仍需遵循宿主 Agent 原有的审批规则。
-
-## 安装
+## 其他安装方式
 
 ### Agent Skills
 
@@ -46,17 +108,6 @@ Skill 将任务拆成可独立判断的最小单元，并把每个单元放入�
 ```bash
 npx skills add HuaTalk/best-effort-delivery-skill
 ```
-
-### npm
-
-适用于使用 `skills-npm` 的环境：
-
-```bash
-npm install -D @huatalk/best-effort-delivery-skill
-npx skills-npm setup
-```
-
-该渠道会在首个 npm tag 发布后可用。在此之前，请通过 Agent Skills 直接从 GitHub 安装。
 
 ### Claude Code
 
@@ -74,63 +125,43 @@ npx skills-npm setup
 
 安装后重启 Claude Code。原生命令是 `/best-effort-delivery:best-effort-delivery`；无同名冲突时也可使用较短的 `/best-effort-delivery`。
 
-## 基本工作流
+## 审阅体验
 
-1. **拆解** - 把目标拆成可独立判断的最小单元。
-2. **收集证据** - 阅读本地契约、代码、文档、测试和用户提供的材料。
-3. **落地高置信工作** - 在真值文件中完整实现并验证。
-4. **归集不确定项** - 将真正需要裁决的问题放进一份临时交互式 HTML 文档，不在仓库里留下 TODO。
-5. **一次审阅** - 接受默认项或选择替代方案，再导出一个 JSON 载荷。
-6. **幂等续跑** - 确认证据仍有效后，只应用新裁决的事项。
+只有存在未决事项时，Agent 才会创建审阅页面。这个页面会：
 
-典型任务形态见[完整示例](docs/zh/examples.md)。
+- 把所有待确认决策集中到一次审阅中。
+- 提供具体选项和安全的默认推荐方案。
+- 在每个决策旁展示相关目标和证据。
+- 在固定选项不足时提供“其它”自填项。
+- 导出一份可以直接粘贴到下一条 Agent 消息中的 JSON。
+- 写入操作系统临时目录，而不是目标仓库。
 
-## 交互式审阅契约
+更多任务形态见[完整示例](docs/zh/examples.md)，工作流背后的取舍见[设计理念](docs/zh/design-philosophy.md)。
 
-每个待确认决策都包含：
+## 安全与限制
 
-- 两到四个具体方案，以及一个“其它”自填项。
-- 默认选中的安全推荐方案。
-- 文件/章节目标和简短证据摘录。
-- 已决策数与总数。
-- 包含 `id`、`target`、`choice`、`choiceLabel` 和 `other` 的 JSON 导出。
-- 使用单一序列化数据源和安全文本 API 渲染，避免仓库摘录变成可执行 HTML，也避免页面选项与导出值发生偏差。
+尽最大努力改变的是交互方式，不是 Agent 的权限。Skill 不会授予删除数据、强制推送、发布包、联系他人、修改生产系统，或执行其他通常需要明确批准动作的权限。
 
-文档写入操作系统临时目录，而不是仓库。它是临时交接介质，不是项目文档。
+置信度仍然是 Agent 基于现有证据作出的判断。Skill 能减少中断并让不确定性可审阅，但无法补充缺失的业务授权，也不能保证仓库的所有规则都有文档记录。重要变更仍需运行目标项目原有的测试并接受审查。
 
-## 触发 Skill
+## 项目文档
 
-Skill 面向明确的无人值守交付意图：
+运行时行为定义在 [`skills/best-effort-delivery/SKILL.md`](skills/best-effort-delivery/SKILL.md)。面向维护者的细节不再混入这份用户指南：
 
-```text
-尽最大努力，不要问我。
-自主推进，把不确定的决策留到最后一起确认。
-我离开期间完成所有能完成的工作。
-Best effort; do not ask me.
-```
-
-对于问一个问题就能立即明确的小任务，它并非默认选择；它也不会覆盖安全和授权边界。
-
-## 设计原则
-
-- **推进与克制并存** - 有证据的工作直接交付，不确定性则显式呈现，而不是暗中猜测。
-- **一次审阅** - 集中决策，保护用户的注意力。
-- **具体选项** - 审阅项描述可直接执行的结果，不使用“调整”“改写”等空泛动作。
-- **证据随决策呈现** - 用户无需搜索仓库即可理解选择。
-- **不留下猜测残渣** - 真值文件不接受占位、半成品分支或表达不确定性的 TODO。
-- **幂等续跑** - 恢复执行只消费新的决策载荷，不重复已完成工作。
-
-完整说明见[设计理念](docs/zh/design-philosophy.md)。跨 Agent 可移植性、平台集成与渐进加载的维护说明分别见 [agent portability](docs/en/agent-portability.md)、[platform integration](docs/en/platform-native.md) 和 [progressive loading](docs/en/skill-progressive-loading.md)。
-
-## 校验与限制
-
-仓库 CI 会检查版本一致性、Skill frontmatter、本地引用、HTML 审阅契约、插件 JSON，以及英文文档的语言边界。
-
-置信度仍是基于现有证据的判断。Skill 能减少中断并让不确定性可审阅，但无法补充缺失的业务授权，也不能保证仓库的所有约束都有文档记录。重要变更仍需运行目标项目原有的测试并接受审查。
-
-内置 HTML 模板完全自包含并支持响应式布局。Agent 展示前必须通过结构化 JSON 数据块替换占位符，应用文档规定的 Unicode 转义，并验证任务相关证据。
+- [跨 Agent 可移植性](docs/en/agent-portability.md)
+- [平台集成](docs/en/platform-native.md)
+- [渐进加载](docs/en/skill-progressive-loading.md)
+- [参与贡献](CONTRIBUTING.md)
+- [变更日志](CHANGELOG.md)
 
 ## 更新
+
+npm：
+
+```bash
+npm install -D @huatalk/best-effort-delivery-skill@latest
+npx skills-npm setup
+```
 
 Agent Skills：
 
@@ -142,22 +173,6 @@ Claude Code：
 
 ```text
 /plugin update best-effort-delivery@best-effort-delivery
-```
-
-发布详情见[变更日志](CHANGELOG.md)。
-
-## 能力边界
-
-Skill 只规定 Agent 在已授权任务中如何处理不确定性。它不会授予删除数据、强制推送、发布包、联系他人、修改生产系统或执行其他通常需要明确批准动作的权限。
-
-低置信事项应当能表达为可审阅的决策。真正的死结极少出现；报告死结前应先尝试更细粒度的拆解。
-
-## 参与贡献
-
-行为变更必须保持二档契约、审阅产物 schema 和幂等恢复规则。请遵循 [CONTRIBUTING.md](CONTRIBUTING.md)，同步更新两种语言的 README，并运行：
-
-```bash
-npm test
 ```
 
 ## 许可证

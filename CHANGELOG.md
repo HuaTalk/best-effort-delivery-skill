@@ -7,6 +7,12 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Added a repository responsibility map for maintainers.
+- Enforced a flat, directly linked runtime-reference structure.
+- Reworked the bilingual README around an npm-first, end-to-end first-use flow and moved maintainer details out of the user journey.
+
 ### Fixed
 
 - Made CI installation reproducible and aligned the English-document language check with the README contract.

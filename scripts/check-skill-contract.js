@@ -7,6 +7,7 @@ const yaml = require('js-yaml');
 const root = path.join(__dirname, '..');
 const skillPath = 'skills/best-effort-delivery/SKILL.md';
 const skillDir = path.dirname(path.join(root, skillPath));
+const referencesDir = path.join(skillDir, 'references');
 let failed = false;
 
 function fail(message) {
@@ -53,9 +54,28 @@ for (const relativePath of requiredFiles) {
   if (!fs.existsSync(path.join(root, relativePath))) fail(`Required file is missing: ${relativePath}`);
 }
 
+const linkedReferences = new Set();
 for (const match of skill.matchAll(/\]\((references\/[^)#]+)(?:#[^)]+)?\)/g)) {
-  const absolutePath = path.join(skillDir, match[1]);
-  if (!fs.existsSync(absolutePath)) fail(`SKILL.md links to missing reference: ${match[1]}`);
+  const normalized = path.posix.normalize(match[1]);
+  if (!/^references\/[^/]+$/.test(normalized)) {
+    fail(`SKILL.md reference must be one level deep under references/: ${match[1]}`);
+    continue;
+  }
+  const absolutePath = path.resolve(skillDir, normalized);
+  if (!absolutePath.startsWith(`${referencesDir}${path.sep}`) || !fs.existsSync(absolutePath) || !fs.statSync(absolutePath).isFile()) {
+    fail(`SKILL.md links to missing or unreadable reference: ${match[1]}`);
+    continue;
+  }
+  linkedReferences.add(absolutePath);
+}
+
+for (const entry of fs.readdirSync(referencesDir, { withFileTypes: true })) {
+  const absolutePath = path.join(referencesDir, entry.name);
+  if (!entry.isFile()) {
+    fail(`references/ must remain one level deep: ${entry.name}`);
+  } else if (!linkedReferences.has(absolutePath)) {
+    fail(`Reference is not linked directly from SKILL.md: references/${entry.name}`);
+  }
 }
 
 const publicMarkdown = walkMarkdown(root);

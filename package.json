@@ -1,6 +1,6 @@
 {
   "name": "@huatalk/best-effort-delivery-skill",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "An autonomous delivery skill that lands high-confidence work and batches low-confidence decisions into an interactive review artifact.",
   "keywords": [
     "agent-skills",
