@@ -7,7 +7,7 @@ Thank you for improving Best-Effort Delivery.
 The repository requires Node.js 20 or newer. It has no runtime dependencies.
 
 ```bash
-git clone https://github.com/HuaTalk/best-effort-delivery-skill.git
+git clone https://github.com/monadrome/best-effort-delivery-skill.git
 cd best-effort-delivery-skill
 npm ci
 npm test

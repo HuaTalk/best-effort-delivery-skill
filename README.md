@@ -1,6 +1,6 @@
 # Best-Effort Delivery
 
-[![CI](https://github.com/HuaTalk/best-effort-delivery-skill/actions/workflows/test.yml/badge.svg)](https://github.com/HuaTalk/best-effort-delivery-skill/actions/workflows/test.yml)
+[![CI](https://github.com/monadrome/best-effort-delivery-skill/actions/workflows/test.yml/badge.svg)](https://github.com/monadrome/best-effort-delivery-skill/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Chinese](https://img.shields.io/badge/lang-Chinese-blue.svg)](README-zh.md)
 
@@ -106,7 +106,7 @@ When you return the exported review payload, the agent resumes idempotently: it 
 For Codex, Cursor, Windsurf, Gemini CLI, GitHub Copilot, Cline, and other Agent Skills-compatible tools:
 
 ```bash
-npx skills add HuaTalk/best-effort-delivery-skill
+npx skills add monadrome/best-effort-delivery-skill
 ```
 
 ### Claude Code
@@ -114,7 +114,7 @@ npx skills add HuaTalk/best-effort-delivery-skill
 Register the repository as a plugin marketplace:
 
 ```text
-/plugin marketplace add https://github.com/HuaTalk/best-effort-delivery-skill.git
+/plugin marketplace add https://github.com/monadrome/best-effort-delivery-skill.git
 ```
 
 Install the plugin in a separate prompt:
@@ -166,7 +166,7 @@ npx skills-npm setup
 Agent Skills:
 
 ```bash
-npx skills add HuaTalk/best-effort-delivery-skill
+npx skills add monadrome/best-effort-delivery-skill
 ```
 
 Claude Code:

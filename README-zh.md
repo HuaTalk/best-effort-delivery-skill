@@ -1,6 +1,6 @@
 # Best-Effort Delivery
 
-[![CI](https://github.com/HuaTalk/best-effort-delivery-skill/actions/workflows/test.yml/badge.svg)](https://github.com/HuaTalk/best-effort-delivery-skill/actions/workflows/test.yml)
+[![CI](https://github.com/monadrome/best-effort-delivery-skill/actions/workflows/test.yml/badge.svg)](https://github.com/monadrome/best-effort-delivery-skill/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![English](https://img.shields.io/badge/lang-English-blue.svg)](README.md)
 
@@ -106,7 +106,7 @@ Best-Effort Delivery 适合以下情况：
 适用于 Codex、Cursor、Windsurf、Gemini CLI、GitHub Copilot、Cline 及其他兼容 Agent Skills 的工具：
 
 ```bash
-npx skills add HuaTalk/best-effort-delivery-skill
+npx skills add monadrome/best-effort-delivery-skill
 ```
 
 ### Claude Code
@@ -114,7 +114,7 @@ npx skills add HuaTalk/best-effort-delivery-skill
 将仓库注册为插件市场：
 
 ```text
-/plugin marketplace add https://github.com/HuaTalk/best-effort-delivery-skill.git
+/plugin marketplace add https://github.com/monadrome/best-effort-delivery-skill.git
 ```
 
 在另一个提示中安装插件：
@@ -166,7 +166,7 @@ npx skills-npm setup
 Agent Skills：
 
 ```bash
-npx skills add HuaTalk/best-effort-delivery-skill
+npx skills add monadrome/best-effort-delivery-skill
 ```
 
 Claude Code：

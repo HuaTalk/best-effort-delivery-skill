@@ -3,8 +3,8 @@
   "name": "best-effort-delivery",
   "description": "Autonomous delivery for broad or ambiguous work: land high-confidence changes and batch uncertain decisions for later review.",
   "owner": {
-    "name": "HuaTalk",
-    "url": "https://github.com/HuaTalk"
+    "name": "monadrome",
+    "url": "https://github.com/monadrome"
   },
   "plugins": [
     {

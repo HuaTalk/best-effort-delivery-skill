@@ -13,16 +13,16 @@
   ],
   "license": "MIT",
   "author": {
-    "name": "HuaTalk",
-    "url": "https://github.com/HuaTalk"
+    "name": "monadrome",
+    "url": "https://github.com/monadrome"
   },
-  "homepage": "https://github.com/HuaTalk/best-effort-delivery-skill",
+  "homepage": "https://github.com/monadrome/best-effort-delivery-skill",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/HuaTalk/best-effort-delivery-skill.git"
+    "url": "git+https://github.com/monadrome/best-effort-delivery-skill.git"
   },
   "bugs": {
-    "url": "https://github.com/HuaTalk/best-effort-delivery-skill/issues"
+    "url": "https://github.com/monadrome/best-effort-delivery-skill/issues"
   },
   "publishConfig": {
     "access": "public",
