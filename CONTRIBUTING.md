@@ -7,11 +7,27 @@ Thank you for improving Best-Effort Delivery.
 The repository requires Node.js 20 or newer. It has no runtime dependencies.
 
 ```bash
-git clone https://github.com/HuaTalk/best-effort-delivery-skill.git
+git clone https://github.com/monadrome/best-effort-delivery-skill.git
 cd best-effort-delivery-skill
 npm ci
 npm test
 ```
+
+## Repository Layout
+
+This repository is a data-only package with no runtime JavaScript entry point or build output.
+
+| Change | Files to edit |
+|---|---|
+| Always-loaded Skill behavior or routing | `skills/best-effort-delivery/SKILL.md` |
+| Conditional runtime guidance | A directly linked file in `skills/best-effort-delivery/references/` |
+| Interactive review artifact | `skills/best-effort-delivery/references/sample.html` and its contract checks |
+| User-facing installation, usage, or examples | `README.md`, `README-zh.md`, and the corresponding `docs/` pages |
+| Repository invariants | `scripts/check-skill-contract.js` |
+| Version consistency | `scripts/check-versions.js` and the three version-bearing files |
+| Pull-request and release gates | `.github/workflows/test.yml` and `.github/workflows/publish.yml` |
+
+`AGENTS.md` is the portable repository contract, while `CLAUDE.md` is maintainer guidance for Claude Code. Keep shared maintenance facts consistent, but do not duplicate the full Skill instructions into either file.
 
 ## Making Changes
 

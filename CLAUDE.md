@@ -21,7 +21,7 @@ CI also parses plugin JSON and Skill YAML and checks that English documents do n
 
 | Channel | Mechanism |
 |---|---|
-| Agent Skills | `npx skills add HuaTalk/best-effort-delivery-skill` |
+| Agent Skills | `npx skills add monadrome/best-effort-delivery-skill` |
 | npm | `npm install -D @huatalk/best-effort-delivery-skill` plus `npx skills-npm setup` |
 | Claude Code | Marketplace `best-effort-delivery`, plugin `best-effort-delivery` |
 

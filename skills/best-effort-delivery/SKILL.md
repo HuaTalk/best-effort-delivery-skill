@@ -2,8 +2,8 @@
 name: best-effort-delivery
 description: For ambiguous or broad-scope tasks, proceed without interrupting the user - bifurcate all output into high-confidence work landed directly and low-confidence decisions appended to an interactive HTML pending-confirmation document. Use when the user says best effort, don't ask me, autonomous, unattended, or just do what you can. 中文触发：尽最大努力交付、不要问我、自主推进、无人值守、直接做你能做的。
 metadata:
-  author: HuaTalk
-  version: "1.0.1"
+  author: monadrome
+  version: "1.0.2"
   category: methodology
 ---
 
